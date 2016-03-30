@@ -26,7 +26,7 @@ Arguments:
 Returns:
 
 1. An instance of window
-  -Type: Table
+  - Type: Table
 
 Code Example:
 
@@ -164,6 +164,8 @@ Arguments:
 * nWidth: The minimum width in px
 * nHeight: The minimum height in px
 
+Returns nothing
+
 Code Example:
 
     fooWin = window.new("My Window")
@@ -203,8 +205,11 @@ No Arguments
 Returns:
 
 1. r: The red value of the background (0-255)
+  - Type: number
 2. g: The green value of the background (0-255)
+  - Type: number
 3. b: The blue value of the background (0-255)
+  - Type: number
 
 Code Example:
 
