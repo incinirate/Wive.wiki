@@ -3,11 +3,19 @@ This API will be your main interface with the user as it is the basis of the con
 ### Table of Contents
 
 | Functions        | Callbacks           |
-|:-------------:|:-------------:|
-| [setVisible](#setVisible) | |
-| [setVisible](#setVisible) | |
-| [setVisible](#setVisible) | |
-| [setVisible](#setVisible) | |
+|:------------- | -------------:|
+| [new](#new) | [Mouse Pressed](#mpress) |
+| [setVisible](#setVisible) | [Mouse Moved](#mmove) |
+| [setName](#setName) | [Mouse Released](#mrelease) |
+| [getName](#getName) | [Window Resized](#resizeCB) |
+| [focus](#focus) | [Exit](#exitCB) |
+| [setDimensions](#setDim) | [Draw](#drawCB) |
+| [setResizable](#setResize) | |
+| [setMinDimensions](#setMinDim) | |
+| [setBackgroundColor](#setBG) | |
+| [getBackgroundColor](#getBG) | |
+| [isVisible](#isVisible) | |
+| [draw](#drawFunc) | |
 
 ---
 
@@ -17,6 +25,7 @@ This API will be your main interface with the user as it is the basis of the con
 
 For example if a declaration is *foo(nFoo,[sFoo])* then *nFoo* is required while *sFoo* is optional.
 
+<a name="new"></a>
 ## window.new(sName,[nWidth],[nHeight])
 
 Description:
@@ -64,6 +73,7 @@ Code Example:
 
 ---
 
+<a name="setName"></a>
 ## window:setName(sName)
 
 Description:
@@ -83,6 +93,7 @@ Code Example:
 
 ---
 
+<a name="getName"></a>
 ## window:getName()
 
 Description:
@@ -105,6 +116,7 @@ Code Example:
 
 ---
 
+<a name="focus"></a>
 ## window:focus()
 
 Description:
@@ -122,6 +134,7 @@ Code Example:
 
 ---
 
+<a name="setDim"></a>
 ## window:setDimensions(nWidth,nHeight)
 
 Description:
@@ -142,6 +155,7 @@ Code Example:
 
 ---
 
+<a name="setResize"></a>
 ## window:setResizable(bResizable)
 
 Description:
@@ -162,6 +176,7 @@ Code Example:
 
 ---
 
+<a name="setMinDim"></a>
 ## window:setMinDimensions(nWidth,nHeight)
 
 Description:
@@ -182,6 +197,7 @@ Code Example:
 
 ---
 
+<a name="setBG"></a>
 ## window:setBackgroundColor(r,g,b)
 
 Description:
@@ -203,6 +219,7 @@ Code Example:
 
 ---
 
+<a name="getBG"></a>
 ## window:getBackgroundColor()
 
 Description:
@@ -227,6 +244,7 @@ Code Example:
 
 ---
 
+<a name="isVisible"></a>
 ## window:isVisible()
 
 Description:
@@ -243,6 +261,7 @@ Returns:
 
 ---
 
+<a name="drawFunc"></a>
 ## window:draw()
 
 Description:
@@ -270,6 +289,7 @@ Code example:
     fooWin = window.new("CallbackPressed")
     fooWin.callbacks.mousepressed = function(x,y,b) --[[ Do some stuff ]] end
 
+<a name="mpress"></a>
 ## Mouse Pressed
 
 Description:
@@ -293,6 +313,7 @@ Code Example:
 
 ---
 
+<a name="mmove"></a>
 ## Mouse Moved
 
 Description:
@@ -314,6 +335,7 @@ Code Example:
 
 ---
 
+<a name="mrelease"></a>
 ## Mouse Released
 
 Description:
@@ -337,7 +359,8 @@ Code Example:
 
 ---
 
-## Window Resize
+<a name="resizeCB"></a>
+## Window Resized
 
 Description:
 
@@ -359,6 +382,7 @@ Code Example:
 
 ---
 
+<a name="exitCB"></a>
 ## Exit
 
 Description:
@@ -376,6 +400,7 @@ Code Example:
 
 ---
 
+<a name="drawCB"></a>
 ## Draw
 
 Description:
