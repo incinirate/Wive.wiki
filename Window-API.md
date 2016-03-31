@@ -1,5 +1,14 @@
 This API will be your main interface with the user as it is the basis of the concept of Wive. It allows for those fancy windows you get in Wive. It is relatively easy to use though!
 
+### Table of Contents
+
+| Functions        | Callbacks           |
+|:-------------:|:-------------:|
+| [setVisible](#setVisible) | |
+| [setVisible](#setVisible) | |
+| [setVisible](#setVisible) | |
+| [setVisible](#setVisible) | |
+
 ---
 
 # Functions
@@ -249,5 +258,138 @@ Code example:
 
     fooWin = window.new("My window")
     fooWin:draw()
+
+---
+
+---
+
+# Callbacks
+
+### Use callbacks by adding to the window instance. For Example:
+
+    fooWin = window.new("CallbackPressed")
+    fooWin.callbacks.mousepressed = function(x,y,b) --[[ Do some stuff ]] end
+
+## Mouse Pressed
+
+Description:
+
+* Called when the mouse is pressed down inside the window
+* X/Y are pre calculated so that 0,0 is the top-left of the window
+
+Accessor: mousepressed
+
+Arguments:
+
+1. X: The x coordinate of where the mouse was clicked in px
+2. Y: The y coordinate of where the mouse was clicked in px
+3. Button: The button that was used (1=left button, 2=right button, 3=middle button)
+  - Button is an integer
+
+Code Example:
+
+    fooWin = window.new("CallbackPressed")
+    fooWin.callbacks.mousepressed = function(x,y,b) --[[ Do some stuff ]] end
+
+---
+
+## Mouse Moved
+
+Description:
+
+* Called when the mouse is moved inside the window
+* X/Y are pre calculated so that 0,0 is the top-left of the window
+
+Accessor: mousemoved
+
+Arguments:
+
+1. X: The x coordinate of where the mouse was moved to in px
+2. Y: The y coordinate of where the mouse was moved to in px
+
+Code Example:
+
+    fooWin = window.new("CallbackMoved")
+    fooWin.callbacks.mousemoved = function(x,y) --[[ Do some stuff ]] end
+
+---
+
+## Mouse Released
+
+Description:
+
+* Called when the mouse is released down inside the window
+* X/Y are pre calculated so that 0,0 is the top-left of the window
+
+Accessor: mousereleased
+
+Arguments:
+
+1. X: The x coordinate of where the mouse was released in px
+2. Y: The y coordinate of where the mouse was released in px
+3. Button: The button that was released (1=left button, 2=right button, 3=middle button)
+  - Button is an integer
+
+Code Example:
+
+    fooWin = window.new("CallbackReleased")
+    fooWin.callbacks.mousereleased = function(x,y,b) --[[ Do some stuff ]] end
+
+---
+
+## Window Resize
+
+Description:
+
+* Called when the window is resized
+
+Accessor: resize
+
+Arguments:
+
+1. deltaW: The change in width in px
+2. deltaH: The change in height in px
+3. newWidth: The new total width
+4. newHeight: The new total height
+
+Code Example:
+
+    fooWin = window.new("CallbackResized")
+    fooWin.callbacks.resize = function(dw,dh,nw,nh) --[[ Do some stuff ]] end
+
+---
+
+## Exit
+
+Description:
+
+* Called when the window is closing
+
+Accessor: exit
+
+No Arguments
+
+Code Example:
+
+    fooWin = window.new("CallbackExit")
+    fooWin.callbacks.exit = function() --[[ Do some stuff, unregister listeners, etc. ]] end
+
+---
+
+## Draw
+
+Description:
+
+* Called when the window is being drawn
+* Use to draw inside the window
+
+Accessor: draw
+
+No Arguments
+
+Code Example:
+
+    fooWin = window.new("CallbackDraw")
+    fooWin.callbacks.draw = function() --[[ Draw my GUI 'n stuff ]] end
 
 ---
